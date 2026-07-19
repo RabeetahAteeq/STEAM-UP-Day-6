@@ -1,0 +1,36 @@
+#include <Servo.h>
+#include <SoftwareSerial.h>
+
+SoftwareSerial BT(0, 1); // RX, TX
+Servo myServo;
+
+char command;
+
+void setup() {
+  Serial.begin(9600);
+  BT.begin(9600);
+
+  myServo.attach(9);
+  myServo.write(0); // Start closed
+
+  Serial.println("Wireless Dustbin Ready");
+}
+
+void loop() {
+  if (BT.available()) {
+
+    command = BT.read();
+
+    Serial.print("Received: ");
+    Serial.println(command);
+
+    if (command == 'O' || command == 'o') {
+      myServo.write(90);   // Open lid
+      Serial.println("Barrier Open");
+    }
+    else if (command == 'C' || command == 'c') {
+      myServo.write(0);    // Close lid
+      Serial.println("Barrier Closed");
+    }
+  }
+}

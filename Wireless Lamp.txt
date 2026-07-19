@@ -1,0 +1,32 @@
+#include <SoftwareSerial.h>
+
+SoftwareSerial BT(0, 1);  // RX, TX
+
+const int ledPin = 13;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+
+  Serial.begin(9600);
+  BT.begin(9600);
+
+  Serial.println("Bluetooth LED Control Ready");
+}
+
+void loop() {
+  if (BT.available()) {
+    char command = BT.read();
+
+    Serial.print("Received: ");
+    Serial.println(command);
+
+    if (command == '1') {
+      digitalWrite(ledPin, HIGH);
+      BT.println("LED ON");
+    }
+    else if (command == '0') {
+      digitalWrite(ledPin, LOW);
+      BT.println("LED OFF");
+    }
+  }
+}
